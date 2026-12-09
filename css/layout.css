@@ -1,0 +1,27 @@
+/* Page structure: background layers, navigation, containers, grids */
+:root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: calc(var(--nav-h) + 12px + env(safe-area-inset-top, 0px)); }
+
+/* Layer 1: pixel-art world. Layer 2: translucent white overlay. Layer 3: content. */
+.bg-layer, .bg-overlay { position: fixed; inset: 0; pointer-events: none; }
+.bg-layer { z-index: -2; background: url("../assets/background.svg") center bottom / cover no-repeat; image-rendering: pixelated; }
+.bg-overlay { z-index: -1; background: var(--overlay); }
+
+.safe-top { position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 11; background: rgba(255, 255, 255, .92); pointer-events: none; }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: rgba(255, 255, 255, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav__inner { max-width: var(--width); margin: 0 auto; padding: 0 20px; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
+.nav__brand { font-weight: 700; letter-spacing: .04em; text-decoration: none; padding: 6px 10px; border: 1px solid var(--ink); border-radius: 6px; font-size: 14px; }
+.nav__links { display: flex; gap: clamp(12px, 3vw, 28px); font-size: 14px; font-weight: 500; }
+.nav__links a { text-decoration: none; color: var(--muted); padding: 6px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.nav__links a:hover, .nav__links a.is-active { color: var(--ink); border-color: var(--accent); }
+
+.container { max-width: var(--width); margin: 0 auto; padding: 0 20px; }
+.section { padding-top: 88px; }
+.section__head { margin-bottom: 28px; }
+.section__sub { margin-top: 8px; color: var(--ink-2); max-width: 62ch; }
+.grid { display: grid; gap: 18px; }
+.grid--projects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.grid--cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.footer { margin-top: 96px; padding: 28px 0 40px; border-top: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-size: 14px; text-align: center; }
+
+@media (max-width: 560px) { .nav__inner { padding: 0 14px; } .nav__links { gap: 12px; font-size: 13px; } .section { padding-top: 64px; } }

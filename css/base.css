@@ -1,0 +1,33 @@
+/* Design tokens, reset and typography */
+:root {
+  --ink: #1a1c1e;
+  --ink-2: #34393d;
+  --muted: #5a6166;
+  --line: rgba(26, 28, 30, .13);
+  --line-strong: rgba(26, 28, 30, .3);
+  --surface: rgba(255, 255, 255, .9);
+  --surface-2: rgba(255, 255, 255, .7);
+  --accent: #1f6f3a;
+  --accent-soft: rgba(31, 111, 58, .1);
+  --radius: 8px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 4px 14px rgba(0, 0, 0, .05);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, .06), 0 12px 28px rgba(0, 0, 0, .1);
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --width: 1040px;
+  --nav-h: 60px;
+  --overlay: rgba(255, 255, 255, .55);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 16px/1.65 var(--font); color: var(--ink); background: #6aa0ff; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+h2 { font-size: clamp(24px, 3.2vw, 30px); }
+h3 { font-size: 18px; }
+p { margin: 0; }
+a { color: inherit; }
+ul { margin: 0; padding: 0; list-style: none; }
+img { max-width: 100%; display: block; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

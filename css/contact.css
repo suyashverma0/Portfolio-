@@ -1,0 +1,36 @@
+/* Contact section: blog list, connect area, quote card, big name footer.
+   Uses the site's existing light, translucent surfaces over the pixel-art background; accent is #ef5b6b. */
+:root { --pink: #ef5b6b; --pixel: "Press Start 2P", ui-monospace, monospace; --hand: Caveat, "Segoe Script", cursive; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.contact { display: grid; gap: 22px; }
+.contact__card { padding: 24px 26px; }
+.mini-head { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.rule { height: 1px; margin: 14px 0 6px; border: 0; background: var(--line-strong); }
+
+.blog__sub { margin-top: 6px; font: italic 500 21px/1.35 var(--hand); color: var(--ink-2); }
+.blog__item { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 8px; margin: 0 -8px; border-radius: 6px; text-decoration: none; transition: background .2s, transform .2s; }
+a.blog__item { cursor: pointer; }
+.blog__item:hover { background: rgba(239, 91, 107, .08); transform: translateX(4px); }
+.blog__title { font-size: 17px; font-weight: 700; color: var(--ink); transition: color .2s; }
+.blog__item:hover .blog__title { color: var(--pink); }
+.blog__read { margin-left: 8px; font-size: 14px; color: var(--muted); }
+.blog__date { flex: none; font: 11px/1.4 var(--pixel); letter-spacing: .04em; color: var(--muted); text-align: right; }
+
+.hook__text { margin: 10px 0 18px; color: var(--ink-2); max-width: 68ch; }
+.btn--pill { border-radius: 999px; padding: 9px 18px; max-width: 100%; overflow-wrap: anywhere; }
+.btn--pill:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+.quote { margin: 0; padding: 22px 26px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--pink); border-radius: 12px; box-shadow: var(--shadow); }
+.quote blockquote { margin: 0; font: italic 500 clamp(20px, 2.6vw, 25px)/1.4 var(--hand); color: var(--ink); }
+.quote__by { margin-top: 12px; font: 10px/1.6 var(--pixel); letter-spacing: .06em; color: var(--muted); }
+
+.namebar { display: flex; align-items: center; gap: clamp(8px, 2vw, 20px); margin-top: 28px; min-width: 0; }
+.namebar__mascot { flex: none; width: clamp(28px, 6vw, 56px); height: auto; image-rendering: pixelated; }
+.namebar__text { margin: 0; min-width: 0; font: clamp(12px, 6vw, 64px)/1.2 var(--pixel); letter-spacing: 0; white-space: nowrap; color: var(--ink); text-shadow: 3px 3px 0 rgba(239, 91, 107, .35); }
+.contact > .rule { margin: 6px 0 0; }
+
+@media (max-width: 560px) {
+  .contact__card { padding: 20px 18px; }
+  .blog__item { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .blog__date { text-align: left; font-size: 10px; }
+}
