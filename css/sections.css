@@ -50,6 +50,6 @@
 .lightbox__close { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 16px; }
 
 
-/* Hero copy sits on a light translucent panel so the summary stays readable over the artwork */
-.hero__copy { padding: clamp(22px, 4vw, 36px); background: rgba(255, 255, 255, .74); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); backdrop-filter: blur(3px); }
+/* Hero text sits directly on the artwork; a soft light glow keeps it legible without any box */
+.hero__title, .hero__role, .hero__lead, .hero__body { text-shadow: 0 0 10px rgba(255, 255, 255, .95), 0 0 4px rgba(255, 255, 255, .95), 0 0 1px #fff; }
 .hero__role { margin: 0 0 18px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--accent); }
