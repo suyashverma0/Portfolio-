@@ -1,8 +1,8 @@
 /* Section-specific styling */
 .hero { padding-top: clamp(56px, 9vw, 104px); max-width: 780px; }
-.hero__title { margin: 12px 0 18px; font-size: clamp(36px, 5.6vw, 54px); font-weight: 700; letter-spacing: -.03em; }
-.hero__lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.55; color: var(--ink); max-width: 56ch; }
-.hero__body { margin: 16px 0 26px; color: var(--ink-2); max-width: 62ch; }
+.hero__title { margin: 0 0 6px; font-size: clamp(36px, 5.6vw, 54px); font-weight: 700; letter-spacing: -.03em; }
+.hero__lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.6; color: var(--ink); max-width: 60ch; }
+.hero__body { margin: 16px 0 26px; font-size: 17px; line-height: 1.7; color: var(--ink); max-width: 62ch; }
 
 .timeline { display: grid; gap: 18px; border-left: 2px solid var(--line-strong); padding-left: 24px; margin-left: 4px; }
 .timeline .card { position: relative; }
@@ -49,3 +49,7 @@
 .lightbox__caption { color: #fff; font-size: 14px; text-align: center; }
 .lightbox__close { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 16px; }
 
+
+/* Hero copy sits on a light translucent panel so the summary stays readable over the artwork */
+.hero__copy { padding: clamp(22px, 4vw, 36px); background: rgba(255, 255, 255, .74); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); backdrop-filter: blur(3px); }
+.hero__role { margin: 0 0 18px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--accent); }

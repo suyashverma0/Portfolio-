@@ -10,7 +10,7 @@ window.PORTFOLIO = {
   },
   hero: {
     lead: "I work at the intersection of data analytics and machine learning — exploring data, uncovering useful insights, and building applications that turn ideas into practical solutions.",
-    body: "I am a BCA student specializing in Data Science and Artificial Intelligence at Shri Ramswaroop Memorial University (SRMU), Lucknow. I recently completed a Machine Learning internship at FlyRank, where I worked on problem framing, exploratory data analysis, data contracts and data-leakage checks. My projects cover predictive modeling, analytics and practical applications, from a personal finance advisor to a RAG-based teaching agent, and I am building hands-on knowledge of deep learning and MLOps with tools such as Docker, MLflow and DVC."
+    body: "With hands-on experience in machine learning, predictive modeling, data analytics, and AI-powered application development, I enjoy solving practical problems using Python, SQL, and modern data science tools."
   },
   experience: [
     {
