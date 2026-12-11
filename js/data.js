@@ -68,7 +68,7 @@ window.PORTFOLIO = {
     { group: "Deep Learning", featured: true, tags: ["Deep Learning", "Neural Networks", "Artificial Neural Networks (ANN)", "Convolutional Neural Networks (CNN)", "Recurrent Neural Networks (RNN)"] },
     { group: "NLP & Generative AI", tags: ["Natural Language Processing (NLP)", "Text Processing", "Retrieval-Augmented Generation (RAG)", "Embeddings", "Semantic Search", "Prompt Engineering", "Large Language Models (LLMs)", "Ollama"] },
     { group: "MLOps & Model Deployment", featured: true, tags: ["MLflow", "DVC", "Docker", "Model Versioning", "Experiment Tracking", "Model Deployment", "Vercel"] },
-    { group: "Backend & Databases", tags: ["Flask", "FastAPI", "REST API Development", "MySQL", "SQLite", "SQLAlchemy"] },
+    { group: "Backend & Databases", tags: ["Flask", "FastAPI", "REST API Development", "MySQL", "SQLite"] },
     { group: "Developer Tools", tags: ["Git", "GitHub", "Google Colab", "Jupyter Notebook", "VS Code"] }
   ],
   achievements: [
@@ -82,7 +82,7 @@ window.PORTFOLIO = {
   ],
   /* Blog posts, newest first. Set `url` (https://...) to make a row a link; leave empty until the post is published. */
   blog: [
-    { title: "How Not to Give Up", read: "6 mins read", date: "SEPTEMBER 2025", url: "" },
+    { title: "How Not to Give Up", read: "6 mins read", date: "JULY 2026", url: "" },
     { title: "The Education Trap", read: "15 mins read", date: "NOVEMBER 2024", url: "" },
     { title: "Hello World", read: "5 mins read", date: "JULY 2024", url: "" }
   ],
@@ -91,5 +91,7 @@ window.PORTFOLIO = {
     quote: "You have the right to work, but never to the fruit of work. You should never engage in action for the sake of reward, nor should you long for inaction.",
     quoteBy: "BHAGAVAD GITA 2:47"
   },
-  education: { degree: "Bachelor of Computer Applications (BCA)", spec: "Specialization: Data Science & Artificial Intelligence", school: "Shri Ramswaroop Memorial University (SRMU), Lucknow", period: "2024 – 2027" }
+  education: [
+    { degree: "Bachelor of Computer Applications (BCA)", spec: "Specialization: Data Science & Artificial Intelligence", school: "Shri Ramswaroop Memorial University (SRMU), Lucknow", period: "2024 – 2027" }
+  ]
 };

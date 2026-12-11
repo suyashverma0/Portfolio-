@@ -1,0 +1,57 @@
+/* Animated yellow robot companion. Positioned in document coordinates by js/robot.js. */
+:root { --bot-h: 112px; }
+@media (max-width: 560px) { :root { --bot-h: 78px; } }
+
+.bot { position: absolute; left: 0; top: 0; z-index: 4; height: var(--bot-h); aspect-ratio: 4 / 5; pointer-events: none; will-change: transform; }
+.bot.is-gutter { pointer-events: auto; cursor: pointer; }
+.bot__flip { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.bot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* every moving part pivots from its own box */
+.bot__body, .bot__arm, .bot__leg, .bot__eyes, .bot__shadow { transform-box: fill-box; }
+.bot__body { transform-origin: 50% 100%; }
+.bot__arm { transform-origin: 50% 8%; }
+.bot__leg { transform-origin: 50% 0; }
+.bot__eyes { transform-origin: 50% 50%; animation: bot-blink 5.5s infinite; }
+.bot__shadow { transform-origin: 50% 50%; }
+
+/* idle: gentle breathing */
+.bot__body { animation: bot-bob 2.6s ease-in-out infinite; }
+
+/* walking while the page scrolls */
+.bot.is-walking .bot__body { animation: bot-step .42s ease-in-out infinite; }
+.bot.is-walking .bot__leg--l { animation: bot-leg .84s ease-in-out infinite; }
+.bot.is-walking .bot__leg--r { animation: bot-leg .84s ease-in-out infinite -.42s; }
+.bot.is-walking .bot__arm--l { animation: bot-swing .84s ease-in-out infinite; }
+.bot.is-walking .bot__arm--r { animation: bot-swing .84s ease-in-out infinite -.42s; }
+
+/* section actions, played when the robot has settled */
+.bot[data-act="wave"] .bot__arm--r { animation: bot-wave .9s ease-in-out infinite; }
+.bot[data-act="think"] .bot__body { animation: bot-think 3s ease-in-out infinite; }
+.bot[data-act="think"] .bot__arm--r { transform: rotate(-42deg); }
+.bot[data-act="hop"] .bot__flip { animation: bot-hop 1.3s ease-out infinite; }
+.bot[data-act="dance"] .bot__body { animation: bot-dance .9s ease-in-out infinite; }
+.bot[data-act="dance"] .bot__arm--l { animation: bot-arm-l .9s ease-in-out infinite; }
+.bot[data-act="dance"] .bot__arm--r { animation: bot-arm-r .9s ease-in-out infinite; }
+.bot[data-act="cheer"] .bot__flip { animation: bot-hop 1s ease-out infinite; }
+.bot[data-act="cheer"] .bot__arm--l { transform: rotate(150deg); }
+.bot[data-act="cheer"] .bot__arm--r { transform: rotate(-150deg); }
+.bot[data-act="nod"] .bot__body { animation: bot-nod 2.4s ease-in-out infinite; }
+.bot[data-act="scan"] .bot__eyes { animation: bot-scan 2.6s ease-in-out infinite; }
+.bot[data-act="hello"] .bot__arm--r { animation: bot-wave .8s ease-in-out infinite; }
+.bot[data-act="hello"] .bot__flip { animation: bot-hop 2.6s ease-out infinite; }
+.bot[data-act="poke"] .bot__flip { animation: bot-hop .6s ease-out 2; }
+
+@keyframes bot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes bot-step { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes bot-leg { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes bot-swing { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+@keyframes bot-wave { 0%, 100% { transform: rotate(-135deg); } 50% { transform: rotate(-105deg); } }
+@keyframes bot-think { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(3deg); } }
+@keyframes bot-hop { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(-16px); } }
+@keyframes bot-dance { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes bot-arm-l { 0%, 100% { transform: rotate(120deg); } 50% { transform: rotate(20deg); } }
+@keyframes bot-arm-r { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(-120deg); } }
+@keyframes bot-nod { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(2px) scaleY(.97); } }
+@keyframes bot-scan { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+@keyframes bot-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }

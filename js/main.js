@@ -13,10 +13,12 @@
   if ("IntersectionObserver" in window) {
     var so = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
+        if (!en.isIntersecting || window.scrollY < 120) return;
         links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
       });
     }, { rootMargin: "-40% 0px -55% 0px" });
     document.querySelectorAll("main section[id]").forEach(function (s) { so.observe(s); });
+    var top = function () { if (window.scrollY < 120) links.forEach(function (x) { x.classList.toggle("is-active", x.getAttribute("href") === "#home"); }); };
+    window.addEventListener("scroll", top, { passive: true }); top();
   }
 })();

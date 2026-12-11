@@ -27,14 +27,14 @@
   $("quote").innerHTML = "<blockquote>" + U.esc(D.contact.quote) + '</blockquote><figcaption class="quote__by">— ' + U.esc(D.contact.quoteBy) + "</figcaption>";
 
   $("experience-list").innerHTML = D.experience.map(function (e) {
-    return '<article class="card reveal"><h3>' + U.esc(e.role) + " — " + U.esc(e.org) + '<span class="badge ' + (e.status === "Completed" ? "badge--done" : "") + '">' + U.esc(e.status) + '</span></h3><p class="card__meta">' + U.esc(e.period) + "</p>" + U.list(e.points) + "</article>";
+    return '<article class="row reveal"><div class="row__head"><span class="row__title">' + U.esc(e.role) + " at <b>" + U.esc(e.org) + '</b><span class="badge ' + (e.status === "Completed" ? "badge--done" : "") + '">' + U.esc(e.status) + '</span></span><span class="row__meta">' + U.esc(e.period) + "</span></div>" + U.list(e.points) + "</article>";
   }).join("");
 
   $("projects-list").innerHTML = D.projects.map(function (x) {
-    return '<article class="card card--lift project reveal"><div><h3>' + U.esc(x.name) + '</h3></div><p class="project__cat">' + U.esc(x.category) + "</p><p>" + U.esc(x.description) + "</p>" +
+    return '<article class="row row--lift project reveal"><div class="row__head"><span class="row__title"><b>' + U.esc(x.name) + '</b> <span class="row__sep">·</span> <span class="row__cat">' + U.esc(x.category) + '</span></span><span class="row__links">' + (x.demo ? U.pix(x.demo, "Live", x.name + " live demo") : "") + (x.repo ? U.pix(x.repo, "Code", x.name + " source code") : "") + "</span></div><p class=\"row__text\">" + U.esc(x.description) + "</p>" +
       (x.highlights ? U.list(x.highlights) : "") +
-      (x.flow ? '<div class="project__flow">' + x.flow.map(function (f, i) { return (i ? "<span aria-hidden=\"true\">→</span>" : "") + "<b>" + U.esc(f) + "</b>"; }).join("") + "</div>" : "") +
-      U.tags(x.stack) + '<div class="project__links">' + (x.repo ? U.link(x.repo, "Source code") : "") + (x.demo ? U.link(x.demo, "Live demo") : "") + "</div></article>";
+      (x.flow ? '<div class="project__flow">' + x.flow.map(function (f, i) { return (i ? '<span aria-hidden="true">→</span>' : "") + "<b>" + U.esc(f) + "</b>"; }).join("") + "</div>" : "") +
+      U.tags(x.stack) + "</article>";
   }).join("");
 
   $("gallery").innerHTML = D.gallery.map(function (g, i) {
@@ -42,17 +42,18 @@
   }).join("");
 
   $("skills-list").innerHTML = D.skills.map(function (s) {
-    return '<article class="card skill reveal' + (s.featured ? " skill--featured" : "") + '"><h3>' + U.esc(s.group) + "</h3>" + U.tags(s.tags) + "" + "</article>";
+    return '<article class="row skill reveal' + (s.featured ? " skill--featured" : "") + '"><h3 class="skill__name">' + U.esc(s.group) + "</h3>" + U.tags(s.tags) + "</article>";
   }).join("");
 
   $("achievements-list").innerHTML = D.achievements.map(function (a) {
-    return '<article class="card reveal"><h3>' + U.esc(a.title) + '</h3><p class="card__meta">' + U.esc(a.meta) + "</p>" + (a.rank ? '<p class="rank">' + U.esc(a.rank) + "</p>" : "") + (a.text ? "<p>" + U.esc(a.text) + "</p>" : "") + (a.link ? U.link(a.link, a.linkLabel) : "") + "</article>";
+    return '<article class="row reveal"><div class="row__head"><span class="row__title"><b>' + U.esc(a.title) + '</b></span>' + (a.rank ? '<span class="rank">' + U.esc(a.rank) + "</span>" : '<span class="row__meta">' + U.esc(a.meta) + "</span>") + "</div>" + (a.text ? '<p class="row__text">' + U.esc(a.text) + "</p>" : "") + (a.link ? U.link(a.link, a.linkLabel) : "") + "</article>";
   }).join("");
   $("certifications-list").innerHTML = D.certifications.map(function (c) {
-    return '<article class="card reveal"><h3>' + U.esc(c.title) + '<span class="badge badge--done">Completed</span></h3><p class="card__meta">Issued by ' + U.esc(c.issuer) + "</p></article>";
+    return '<article class="row reveal"><div class="row__head"><span class="row__title"><b>' + U.esc(c.title) + '</b><span class="badge badge--done">Completed</span></span><span class="row__meta">Issued by ' + U.esc(c.issuer) + "</span></div></article>";
   }).join("");
 
-  var e = D.education;
-  $("education-list").innerHTML = '<article class="card reveal"><h3>' + U.esc(e.degree) + '</h3><p class="card__meta">' + U.esc(e.spec) + "</p><p>" + U.esc(e.school) + "</p><p>" + U.esc(e.period) + "</p></article>";
+  $("education-list").innerHTML = D.education.map(function (e) {
+    return '<article class="row reveal"><div class="row__head"><span class="row__title"><b>' + U.esc(e.degree) + '</b></span><span class="row__meta">' + U.esc(e.period) + '</span></div><p class="row__text">' + U.esc(e.spec) + " · " + U.esc(e.school) + "</p></article>";
+  }).join("");
   $("footer").textContent = "© " + new Date().getFullYear() + " " + p.name + " · " + p.location;
 })();

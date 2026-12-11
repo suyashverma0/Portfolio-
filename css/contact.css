@@ -1,5 +1,5 @@
 /* Contact section: blog list, connect area, quote card, big name footer.
-   Uses the site's existing light, translucent surfaces over the pixel-art background; accent is #ef5b6b. */
+   Dark surfaces on the minimal black theme; accent is #ef5b6b. */
 :root { --pink: #ef5b6b; --pixel: "Press Start 2P", ui-monospace, monospace; --hand: Caveat, "Segoe Script", cursive; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .contact { display: grid; gap: 22px; }
@@ -18,15 +18,16 @@ a.blog__item { cursor: pointer; }
 
 .hook__text { margin: 10px 0 18px; color: var(--ink-2); max-width: 68ch; }
 .btn--pill { border-radius: 999px; padding: 9px 18px; max-width: 100%; overflow-wrap: anywhere; }
-.btn--pill:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+.btn--pill:hover { border-color: var(--pink); }
+.btn--primary.btn--pill:hover { background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); }
 
-.quote { margin: 0; padding: 22px 26px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--pink); border-radius: 12px; box-shadow: var(--shadow); }
+.quote { margin: 0; padding: 22px 26px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--pink); border-radius: 12px; }
 .quote blockquote { margin: 0; font: italic 500 clamp(20px, 2.6vw, 25px)/1.4 var(--hand); color: var(--ink); }
 .quote__by { margin-top: 12px; font: 10px/1.6 var(--pixel); letter-spacing: .06em; color: var(--muted); }
 
 .namebar { display: flex; align-items: center; gap: clamp(8px, 2vw, 20px); margin-top: 28px; min-width: 0; }
 .namebar__mascot { flex: none; width: clamp(28px, 6vw, 56px); height: auto; image-rendering: pixelated; }
-.namebar__text { margin: 0; min-width: 0; font: clamp(12px, 6vw, 64px)/1.2 var(--pixel); letter-spacing: 0; white-space: nowrap; color: var(--ink); text-shadow: 3px 3px 0 rgba(239, 91, 107, .35); }
+.namebar__text { margin: 0; min-width: 0; font: clamp(12px, 6vw, 52px)/1.2 var(--pixel); letter-spacing: 0; white-space: nowrap; color: var(--ink); text-shadow: 3px 3px 0 rgba(239, 91, 107, .35); }
 .contact > .rule { margin: 6px 0 0; }
 
 @media (max-width: 560px) {
